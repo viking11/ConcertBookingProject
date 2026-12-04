@@ -1,0 +1,6 @@
+﻿<Solution><PropertyGroup>  <UserSecretsId>a0e34ea8-b2fc-40ca-a560-7819c5cde7e3</UserSecretsId>
+  </PropertyGroup>
+  <Folder Name="/src/">
+    <Project Path="src/ConcertBooking.Api.csproj" />
+  </Folder>
+</Solution>
