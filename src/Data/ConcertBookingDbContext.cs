@@ -23,7 +23,7 @@ class ConcertBookingDbContext : DbContext
 
         modelBuilder.Entity<BookedSeat>().HasIndex(t => new {t.ConcertId, t.SeatId}).IsUnique();
 
-        // When deleting a venue, set all its concerts venueId, to null.
+        // When deleting a venue, set its concerts venueId, to null.
         modelBuilder.Entity<Concert>().HasOne(t => t.Venue).WithMany(t => t.Concerts).HasForeignKey(t => t.VenueId).OnDelete(DeleteBehavior.SetNull);
     }
 }
