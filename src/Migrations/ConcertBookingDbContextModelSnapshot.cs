@@ -15,7 +15,7 @@ partial class ConcertBookingDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261204101809_InitialCreate";
+    public override string LastMigrationId => "20261207120015_VenueModelFix";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -50,7 +50,7 @@ partial class ConcertBookingDbContextModelSnapshot : ModelSnapshot
                 b.HasIndex("ConcertId", "SeatId")
                     .IsUnique();
 
-                b.ToTable("BookedSeat");
+                b.ToTable("BookedSeats");
             });
 
         modelBuilder.Entity("Booking", b =>
@@ -189,7 +189,7 @@ partial class ConcertBookingDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Seat", b =>
             {
                 b.HasOne("Venue", "Venue")
-                    .WithMany()
+                    .WithMany("Seats")
                     .HasForeignKey("VenueId")
                     .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
@@ -205,6 +205,8 @@ partial class ConcertBookingDbContextModelSnapshot : ModelSnapshot
         modelBuilder.Entity("Venue", b =>
             {
                 b.Navigation("Concerts");
+
+                b.Navigation("Seats");
             });
 #pragma warning restore 612, 618
     }
